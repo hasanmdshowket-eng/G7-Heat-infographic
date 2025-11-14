@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Effects of Heat on Substances</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-blue': '#0B4F6C',
+                        'bright-blue': '#01BAEF',
+                        'aqua': '#75E6DA',
+                        'light-blue': '#D4F1F4',
+                        'brand-bg': '#F5F5F5',
+                        'brand-text': '#212121',
+                        'hot': '#FF6B6B',
+                        'cool': '#01BAEF',
+                    }
+                },
+                fontFamily: {
+                    sans: ['Lora', 'serif'],
+                },
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .particle-viz {
+            border: 2px solid #01BAEF;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            height: 100px;
+            width: 100px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            align-content: flex-start;
+        }
+        .particle-viz-hot {
+            border-color: #FF6B6B;
+        }
+        .particle {
+            width: 6px;
+            height: 6px;
+            background-color: #0B4F6C;
+            border-radius: 50%;
+        }
+        .particle-viz.solid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            padding: 1rem;
+        }
+        .particle-viz.liquid {
+            align-content: flex-end;
+        }
+        .particle-viz.gas {
+            justify-content: space-between;
+            align-content: space-between;
+        }
+    </style>
+</head>
+<body class="bg-brand-bg text-brand-text">
+
+    <header class="bg-dark-blue text-white p-8 shadow-lg">
+        <div class="container mx-auto max-w-6xl">
+            <h1 class="text-3xl md:text-5xl font-bold">The Effects of Heat on Substances</h1>
+            <p class="text-xl mt-2 text-aqua">A Visual Guide to Thermal Expansion and Contraction</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto max-w-6xl p-4 md:p-8 mt-8">
+
+        <section id="core-concepts" class="mb-12">
+            <h2 class="text-3xl font-bold text-dark-blue mb-4">What Happens When Substances Are Heated?</h2>
+            <p class="text-lg mb-6">When a substance gains or loses heat, it undergoes changes. Its temperature can change, its state (solid, liquid, gas) can change, or its size can change. This change in size is the focus of our study.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-hot">
+                    <h3 class="text-2xl font-bold text-hot mb-2">Expansion</h3>
+                    <p class="text-lg">An **increase** in the size (volume, area, or length) of a substance. This typically happens when the substance is **heated**.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-cool">
+                    <h3 class="text-2xl font-bold text-cool mb-2">Contraction</h3>
+                    <p class="text-lg">A **decrease** in the size of a substance. This typically happens when the substance is **cooled**.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="particle-model" class="mb-12">
+            <h2 class="text-3xl font-bold text-dark-blue mb-4">The "Why": A Particle-Level View</h2>
+            <p class="text-lg mb-6">This behavior can be explained by the particle model. When heat is added, particles (atoms and molecules) gain energy and move more vigorously, pushing each other further apart. The reverse happens when cooled.</p>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-xl font-bold text-dark-blue mb-2">Solid</h3>
+                        <p class="text-center text-sm mb-4">Particles vibrate in fixed positions.</p>
+                        <div class="flex gap-4">
+                            <div>
+                                <p class="text-center font-semibold text-cool mb-1">Cooled</p>
+                                <div class="particle-viz solid">
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-center font-semibold text-hot mb-1">Heated</p>
+                                <div class="particle-viz solid particle-viz-hot" style="gap: 5px; padding: 1.1rem;">
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-center text-sm mt-4">When heated, particles vibrate more and push slightly further apart, causing the solid to expand.</p>
+                    </div>
+
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-xl font-bold text-dark-blue mb-2">Liquid</h3>
+                        <p class="text-center text-sm mb-4">Particles flow and slide past each other.</p>
+                        <div class="flex gap-4">
+                            <div>
+                                <p class="text-center font-semibold text-cool mb-1">Cooled</p>
+                                <div class="particle-viz liquid">
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-center font-semibold text-hot mb-1">Heated</p>
+                                <div class="particle-viz liquid particle-viz-hot" style="align-content: center;">
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-center text-sm mt-4">When heated, particles move faster and further apart, causing the liquid to expand and take up more volume.</p>
+                    </div>
+
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-xl font-bold text-dark-blue mb-2">Gas</h3>
+                        <p class="text-center text-sm mb-4">Particles are far apart and move rapidly.</p>
+                        <div class="flex gap-4">
+                            <div>
+                                <p class="text-center font-semibold text-cool mb-1">Cooled</p>
+                                <div class="particle-viz gas">
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-center font-semibold text-hot mb-1">Heated</p>
+                                <div class="particle-viz gas particle-viz-hot">
+                                    <span class="particle"></span><span class="particle"></span><span class="particle"></span><span class="particle"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-center text-sm mt-4">When heated, particles move much faster and spread out significantly, causing a large expansion in volume.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="relative-expansion" class="mb-12">
+            <h2 class="text-3xl font-bold text-dark-blue mb-4">Not All Expansion is Equal</h2>
+            <p class="text-lg mb-6">Gases expand significantly more than liquids, and liquids expand more than solids for the same temperature change. This chart shows the relative magnitude of expansion (note the logarithmic scale, where each step is 10x the previous).</p>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="chart-container">
+                    <canvas id="relativeExpansionChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="real-world" class="mb-12">
+            <h2 class="text-3xl font-bold text-dark-blue mb-4">Real-World Applications</h2>
+            <p class="text-lg mb-6">The principles of expansion and contraction are critical in engineering and everyday life.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">1. Glass Thermometers</h3>
+                    <p>Based on the principle that a liquid (like colored alcohol) expands when heated and contracts when cooled, moving up or down a very thin tube.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">2. Railway Tracks</h3>
+                    <p>Small gaps, called expansion joints, are left between rail sections. This allows the steel rails to expand in length on hot days without buckling.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">3. Hot Air Balloons</h3>
+                    <p>The air inside the balloon is heated, causing it to expand significantly. This makes the air inside less dense than the cooler air outside, generating lift.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">4. Power Lines</h3>
+                    <p>Cables are hung with some slack or droop. This allows them to contract (and tighten) on cold days without snapping.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">5. Blacksmithing</h3>
+                    <p>Iron is heated until it glows, making it expand and soften. This allows it to be hammered into a new shape, which it holds as it cools and contracts.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solid-types" class="mb-12">
+            <h2 class="text-3xl font-bold text-dark-blue mb-4">Types of Expansion in Solids</h2>
+            <p class="text-lg mb-6">When a solid object is heated, it expands in all dimensions. We can categorize this expansion based on the dimension we are most interested in.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">Linear Expansion</h3>
+                    <p class="mb-4">The change in **length**. Most important for 1D objects like wires or rods.</p>
+                    <div class="bg-light-blue h-8 w-2/3 mx-auto rounded-full flex items-center justify-center relative">
+                        <span class="text-sm font-semibold text-dark-blue">L₀</span>
+                        <div class="absolute top-0 left-0 bg-hot h-8 w-1/4" style="opacity: 0.5;"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">Area Expansion</h3>
+                    <p class="mb-4">The change in **area**. Most important for 2D objects like flat metal sheets.</p>
+                    <div class="bg-light-blue h-24 w-2/3 mx-auto rounded-lg flex items-center justify-center relative">
+                        <span class="text-sm font-semibold text-dark-blue">A₀</span>
+                        <div class="absolute top-0 left-0 bg-hot h-full w-1/4" style="opacity: 0.5;"></div>
+                        <div class="absolute top-0 left-0 bg-hot h-1/4 w-full" style="opacity: 0.5;"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">Volume Expansion</h3>
+                    <p class="mb-4">The change in **volume**. Applies to all 3D objects, and is the main way we measure liquid and gas expansion.</p>
+                    <div class="bg-light-blue h-24 w-24 mx-auto rounded-lg flex items-center justify-center relative" style="transform: perspective(100px) rotateX(10deg) rotateY(-20deg);">
+                        <span class="text-sm font-semibold text-dark-blue">V₀</span>
+                        <div class="absolute top-0 left-0 bg-hot h-full w-1/4" style="opacity: 0.5;"></div>
+                        <div class="absolute top-0 left-0 bg-hot h-1/4 w-full" style="opacity: 0.5;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculations" class="mb-12">
+            <h2 class="text-3xl font-bold text-dark-blue mb-4">The "How Much": Calculating Expansion</h2>
+            <p class="text-lg mb-6">We can precisely calculate these changes using formulas. These rely on a "coefficient of expansion" (&alpha;, &beta;, &gamma;), a property of the material.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">Linear Expansion: Steel Bridge</h3>
+                    <p class="mb-4">A 4.0m steel beam (&alpha; = 12 &times; 10<sup>-6</sup> /&deg;C) is heated by 30&deg;C. The change in length (&Delta;L) is calculated as &Delta;L = &alpha; &middot; L<sub>0</sub> &middot; &Delta;T.</p>
+                    <p class="mb-4 font-bold text-center">&Delta;L = (12 &times; 10<sup>-6</sup>) &middot; (4.0) &middot; (30) = 0.00144 m</p>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="linearExpansionChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">Area Contraction: Aluminum Frame</h3>
+                    <p class="mb-4">An aluminum frame (1.5 m<sup>2</sup>) is cooled by 30&deg;C. It *contracts*. We compare the original area to the new, smaller area (A<sub>f</sub> = A<sub>0</sub> + &Delta;A).</p>
+                    <p class="mb-4 font-bold text-center">&Delta;A = (46 &times; 10<sup>-6</sup>) &middot; (1.5) &middot; (-30) = -0.00207 m<sup>2</sup></p>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="areaExpansionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">Volume Expansion: Ethanol</h3>
+                    <p class="mb-4">A thermometer with 0.5 cm<sup>3</sup> of ethanol (&gamma; = 750 &times; 10<sup>-6</sup> /&deg;C) is heated by 15&deg;C. This tiny expansion is forced up a narrow tube.</p>
+                    <p class="mb-4 font-bold text-center">&Delta;V = (750 &times; 10<sup>-6</sup>) &middot; (0.5) &middot; (15)</p>
+                    <div class="text-center bg-light-blue p-6 rounded-lg">
+                        <span class="block text-xl font-semibold text-dark-blue">Total Volume Expansion</span>
+                        <span class="block text-5xl font-bold text-bright-blue mt-2">0.005625 cm<sup>3</sup></span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-dark-blue mb-2">Gas Expansion: Hot Air Balloon</h3>
+                    <p class="mb-4">For gases, we use Charles's Law (V<sub>1</sub> / T<sub>1</sub> = V<sub>2</sub> / T<sub>2</sub>), with temperature in Kelvin. A 2500 m<sup>3</sup> balloon is heated from 20&deg;C (293.15 K) to 100&deg;C (373.15 K).</p>
+                    <p class="mb-4 font-bold text-center">V<sub>2</sub> = 2500 &middot; (373.15 / 293.15) &approx; 3182 m<sup>3</sup></p>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="gasExpansionChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark-blue text-light-blue text-center p-6 mt-12">
+        <p>Infographic generated based on the provided "Effects of Heat on Substances" study notes.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            function wrapLabel(label) {
+                if (label.length <= 16) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + word).length > 16 && currentLine.length > 0) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                }
+                lines.push(currentLine.trim());
+                return lines;
+            }
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            const colorDarkBlue = '#0B4F6C';
+            const colorBrightBlue = '#01BAEF';
+            const colorAqua = '#75E6DA';
+            
+            const chartFont = {
+                family: 'Lora',
+                size: 12
+            };
+
+            const commonOptions = (yTitle) => ({
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        },
+                        bodyFont: chartFont,
+                        titleFont: { ...chartFont, weight: 'bold' }
+                    },
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: yTitle,
+                            font: { ...chartFont, weight: 'bold' }
+                        },
+                        ticks: {
+                            color: '#212121',
+                            font: chartFont
+                        },
+                        grid: {
+                            color: '#e0e0e0'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#212121',
+                            font: chartFont
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            if (document.getElementById('relativeExpansionChart')) {
+                const ctxRelative = document.getElementById('relativeExpansionChart').getContext('2d');
+                const relativeLabels = ['Solid (e.g., Steel)', 'Liquid (e.g., Water)', 'Gas (e.g., Air)'].map(wrapLabel);
+                new Chart(ctxRelative, {
+                    type: 'bar',
+                    data: {
+                        labels: relativeLabels,
+                        datasets: [{
+                            label: 'Relative Expansion Magnitude (Illustrative)',
+                            data: [1, 100, 1700],
+                            backgroundColor: [colorDarkBlue, colorBrightBlue, colorAqua],
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: { 
+                                callbacks: { title: tooltipTitleCallback },
+                                bodyFont: chartFont,
+                                titleFont: { ...chartFont, weight: 'bold' }
+                            },
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                type: 'logarithmic',
+                                title: { 
+                                    display: true, 
+                                    text: 'Relative Expansion (Log Scale)',
+                                    font: { ...chartFont, weight: 'bold' }
+                                },
+                                ticks: { 
+                                    color: '#212121',
+                                    font: chartFont
+                                },
+                                grid: { color: '#e0e0e0' }
+                            },
+                            x: {
+                                ticks: { 
+                                    color: '#212121',
+                                    font: chartFont
+                                },
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            if (document.getElementById('linearExpansionChart')) {
+                const ctxLinear = document.getElementById('linearExpansionChart').getContext('2d');
+                const linearLabels = ['Original Length (m)', 'Expansion (m)'].map(wrapLabel);
+                new Chart(ctxLinear, {
+                    type: 'bar',
+                    data: {
+                        labels: linearLabels,
+                        datasets: [{
+                            label: 'Steel Bridge Expansion',
+                            data: [4.0, 0.00144],
+                            backgroundColor: [colorDarkBlue, colorBrightBlue],
+                        }]
+                    },
+                    options: commonOptions('Meters (m)')
+                });
+            }
+
+            if (document.getElementById('areaExpansionChart')) {
+                const ctxArea = document.getElementById('areaExpansionChart').getContext('2d');
+                const areaLabels = ['Original Area (m²)', 'Final Area (m²)'].map(wrapLabel);
+                new Chart(ctxArea, {
+                    type: 'bar',
+                    data: {
+                        labels: areaLabels,
+                        datasets: [{
+                            label: 'Aluminum Frame Contraction',
+                            data: [1.5, 1.49793],
+                            backgroundColor: [colorDarkBlue, colorAqua],
+                        }]
+                    },
+                    options: {
+                        ...commonOptions('Square Meters (m²)'),
+                        scales: {
+                            ...commonOptions('Square Meters (m²)').scales,
+                            y: {
+                                ...commonOptions('Square Meters (m²)').scales.y,
+                                min: 1.495
+                            }
+                        }
+                    }
+                });
+            }
+
+            if (document.getElementById('gasExpansionChart')) {
+                const ctxGas = document.getElementById('gasExpansionChart').getContext('2d');
+                const gasLabels = ['Volume at 20°C (m³)', 'Volume at 100°C (m³)'].map(wrapLabel);
+                new Chart(ctxGas, {
+                    type: 'bar',
+                    data: {
+                        labels: gasLabels,
+                        datasets: [{
+                            label: 'Hot Air Balloon Expansion',
+                            data: [2500, 3182],
+                            backgroundColor: [colorDarkBlue, colorBrightBlue],
+                        }]
+                    },
+                    options: {
+                        ...commonOptions('Cubic Meters (m³)'),
+                        scales: {
+                            ...commonOptions('Cubic Meters (m³)').scales,
+                            y: {
+                                ...commonOptions('Cubic Meters (m³)').scales.y,
+                                min: 2000
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
